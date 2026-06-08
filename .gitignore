@@ -1,0 +1,17 @@
+CRC_ICM_v1_Clinical_Data.xlsx
+CRC_ICM_v1_Images/
+CRC_ICM_v1_Images.zip
+outputs/features/
+outputs/logs/
+outputs/manifests/
+outputs/results/
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.pth
+*.log
+*.aux
+*.out
+*.synctex.gz
+.DS_Store

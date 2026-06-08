@@ -1,0 +1,125 @@
+{
+  "data_root": ".",
+  "image_dir": "CRC_ICM_v1_Images",
+  "clinical_file": "CRC_ICM_v1_Clinical_Data.xlsx",
+  "output_dir": "outputs",
+  "seed": 42,
+  "image": {
+    "max_side": 1024,
+    "dab_threshold": 0.18,
+    "tile_grid": 4
+  },
+  "experiment": {
+    "folds": 5,
+    "epochs": 700,
+    "lr": 0.03,
+    "weight_decay": 0.001,
+    "l1_lambda": 0.0001,
+    "min_train_size": 20
+  },
+  "histogram": {
+    "bins": 64,
+    "max_value": 2.5,
+    "max_side": 512
+  },
+  "end_to_end": {
+    "epochs": 400,
+    "lr": [0.01],
+    "weight_decay": [0.001],
+    "l1_lambda": [0.0001, 0.001],
+    "hidden_dim": [0, 8],
+    "dropout": [0.0],
+    "temperature": [0.05],
+    "init_threshold": [0.18, 1.25],
+    "l1_scope": ["head", "all"]
+  },
+  "nested": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "models": [
+      "clinical_full",
+      "clinical_tnm",
+      "fixed_bio_score",
+      "fixed_compact",
+      "e2e_none",
+      "e2e_demographics",
+      "e2e_full"
+    ]
+  },
+  "statistics": {
+    "permutations": 2000,
+    "bootstrap": 2000,
+    "comparisons": [
+      ["e2e_full", "clinical_full"],
+      ["e2e_full", "fixed_compact"],
+      ["e2e_demographics", "clinical_full"]
+    ],
+    "calibration_models": [
+      "clinical_full",
+      "clinical_tnm",
+      "fixed_compact",
+      "e2e_demographics",
+      "e2e_full"
+    ]
+  },
+  "subset_nested": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "models": [
+      "clinical_full",
+      "clinical_tnm",
+      "fixed_compact",
+      "e2e_full"
+    ],
+    "subsets": {
+      "stage_0_III": {
+        "exclude_stage": ["Stage IV"]
+      },
+      "all_images": {
+        "excel_image_status": ["all_images"]
+      }
+    }
+  },
+  "advanced": {
+    "seeds": [42, 52, 62],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "grid_param_ids": [0, 6, 11, 13, 14],
+    "epochs": 300,
+    "repeated_subsets": ["full", "stage_0_III"],
+    "repeated_models": ["clinical_full", "clinical_tnm", "fixed_compact", "e2e_full"],
+    "ablation_seed": 42,
+    "ablation_subsets": ["full", "stage_0_III"],
+    "ablation_models": [
+      "clinical_full",
+      "clinical_tnm",
+      "fixed_image_compact",
+      "fixed_compact",
+      "e2e_image_all",
+      "e2e_image_tcell",
+      "e2e_image_checkpoint",
+      "e2e_full",
+      "e2e_fixed_threshold",
+      "e2e_uniform_attention",
+      "e2e_tcell_full",
+      "e2e_checkpoint_full",
+      "e2e_ct_full",
+      "e2e_im_full"
+    ],
+    "calibration_seed": 42,
+    "calibration_subset": "full",
+    "calibration_models": ["clinical_full", "clinical_tnm", "fixed_compact", "e2e_full"],
+    "dfs_seed": 42,
+    "dfs_subsets": ["full", "stage_0_III"],
+    "dfs_models": ["clinical_full", "clinical_tnm", "fixed_compact", "e2e_full", "e2e_image_all"]
+  },
+  "clinical_core_dimmune_fusion": {
+    "recurrence_seeds": [42, 52, 62],
+    "dfs_seeds": [42],
+    "subsets": ["full", "stage_0_III"],
+    "bootstrap": 2000,
+    "permutations": 2000
+  },
+  "markers": ["CD3", "CD8", "CD45RO", "PD1", "LAG3", "TIM3"],
+  "regions": ["CT", "IM"]
+}
